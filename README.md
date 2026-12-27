@@ -19,6 +19,11 @@ Built as a personal productivity tool, part of the [HQ Dopamine](https://github.
 - Pending / overdue / due-this-week / completed breakdown with completion rate
 - Inline quick-add, full edit modal for details
 
+**Calendar**
+- Read-only Google Calendar agenda embedded in the Today view
+- Calendar events remain separate from Ledger tasks
+- OAuth token is kept in page memory; no Calendar token is stored in Supabase
+
 **Finance**
 - Multiple accounts, income vs. expense categories
 - Monthly trend chart across the last 6 months
@@ -66,6 +71,10 @@ that receives state and callbacks as props from `HabitSheet.jsx` — same
 pattern the habits page itself follows inline. If the habits page grows,
 it's a natural next step to pull it out into `components/habits/HabitsView.jsx`
 the same way.
+
+## Google Calendar configuration
+
+See [docs/google-calendar-setup.md](docs/google-calendar-setup.md) to enable the optional Google Calendar connection. Set `VITE_GOOGLE_CLIENT_ID` in your local environment and Vercel project settings.
 
 ## Roadmap
 

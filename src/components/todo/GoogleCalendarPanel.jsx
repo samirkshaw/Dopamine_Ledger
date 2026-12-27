@@ -85,7 +85,6 @@ function GoogleCalendarPanel() {
   const [loading, setLoading] = useState(false);
   const [connecting, setConnecting] = useState(false);
   const [error, setError] = useState('');
-  const [connectedEmail, setConnectedEmail] = useState('');
   const today = useMemo(() => new Date(), []);
   const dayLabel = today.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
 
@@ -131,7 +130,6 @@ function GoogleCalendarPanel() {
       const google = await loadGoogleIdentity();
       const token = await requestCalendarAccess(google);
       setAccessToken(token);
-      setConnectedEmail('Google Calendar');
     } catch (connectError) {
       setError(connectError.message || 'Could not connect Google Calendar.');
     } finally {
@@ -145,7 +143,6 @@ function GoogleCalendarPanel() {
     }
     setAccessToken(null);
     setEvents([]);
-    setConnectedEmail('');
     setError('');
   }
 

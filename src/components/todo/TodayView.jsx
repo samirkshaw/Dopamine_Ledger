@@ -7,6 +7,7 @@ import StatCard from '../common/StatCard.jsx';
 import WeeklyGoals from './WeeklyGoals.jsx';
 import TaskModal from '../tasks/TaskModal.jsx';
 import useEnterSubmit from '../../lib/useEnterSubmit.js';
+import GoogleCalendarPanel from './GoogleCalendarPanel.jsx';
 
 export default function TodayView({ tasks, categories, goals, onToggle, onAddTask, onUpdateTask, onSetPlannedDate, onDeleteTask, onAddGoal, onUpdateGoal, onDeleteGoal, onCleanupStaleDone }) {
   const today = todayStr();
@@ -272,6 +273,8 @@ export default function TodayView({ tasks, categories, goals, onToggle, onAddTas
       </div>
 
       <div className="today-main">
+
+      <GoogleCalendarPanel />
 
       {/* ── Stats row ─────────────────────────────────────────────────────── */}
       <div className="hs-stat-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: 10, marginBottom: 18 }}>
